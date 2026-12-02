@@ -1,10 +1,11 @@
+import { renderProjectMedia } from './project-media.js?v=20261203-knight-dialogue';
 import {
   escapeHTML,
   html,
   sanitizeExternalURL,
   sanitizeResourceURL,
   sanitizeImageURL,
-} from './dom-utils.js?v=20261126-stage-fade-fix';
+} from './dom-utils.js?v=20261203-knight-dialogue';
 
 /** Render the project list from the editable data file. */
 export function renderProjectCards(projects, additionalProjects) {
@@ -97,16 +98,13 @@ export function renderProjectDetail(project) {
   const detailImage = sanitizeImageURL(project.detailImage);
   const thumbnail = detailImage || ((project.imageTheme === 'comma' || project.id === 'unity-shooter') ? image : '');
 
-  return html`<article class="case-page ${project.id === 'comma' ? 'comma-case' : ''} ${['pop-ing', 'comma', 'kenshi-yonezu', 'unity-shooter'].includes(project.id) ? 'pop-ing-case' : ''} ${project.highlights ? 'with-brief' : ''}">
+  return html`<article class="case-page ${project.id === 'comma' ? 'comma-case' : ''} ${project.sections ? 'pop-ing-case' : ''} ${project.highlights ? 'with-brief' : ''}">
     <a class="back-link" href="#work">← 작업 목록으로</a>
     <div class="case-hero">
       <span class="case-kicker">${escapeHTML(project.type || 'PROJECT CASE STUDY')}</span>
       <h1 tabindex="-1">${escapeHTML(project.title)}</h1>
       <p>${escapeHTML(project.detailIntro || project.summary)}</p>
-      ${thumbnail
-        ? html`<div data-project="${escapeHTML(project.id)}" class="case-thumbnail-frame ${project.id === 'kenshi-yonezu' ? 'kenshi-thumbnail-frame' : ''}"><img class="project-image case-thumbnail ${project.imageTheme === 'comma' ? 'comma-image' : 'wide-thumbnail'}"
-            src="${thumbnail}" alt="${escapeHTML(project.detailImageAlt || project.imageAlt || project.title)}" /></div>`
-        : ''}
+      ${renderProjectMedia(project)}
       ${
         project.highlights
           ? html`<dl class="project-brief" aria-label="프로젝트 핵심 요약">
@@ -134,7 +132,7 @@ export function renderProjectDetail(project) {
           .join('')}
       </dl>
       <div class="project-resources">
-        ${live && !embeddedGame ? html`<a href="${live}" target="_blank" rel="noopener">${escapeHTML(project.liveLabel || '실행하기')} ↗</a>` : ''}${project.reference ? html`<a href="${sanitizeExternalURL(project.reference)}" target="_blank" rel="noopener">졸업전시 소개 ↗</a>` : ''}${project.original ? html`<a href="${sanitizeResourceURL(project.original)}" target="_blank" rel="noopener">제작 당시 원본 ↗</a>` : ''}${project.improvementCode ? html`<a href="${sanitizeResourceURL(project.improvementCode)}" target="_blank" rel="noopener">개선 코드 ↗</a>` : ''}${source ? html`<a href="${source}" target="_blank" rel="noopener">${escapeHTML(project.sourceLabel || '소스 코드')} ↗</a>` : ''}
+        ${live && !embeddedGame ? html`<a href="${live}" target="_blank" rel="noopener">${escapeHTML(project.liveLabel || '실행하기')} ↗</a>` : ''}${project.reference ? html`<a href="${sanitizeExternalURL(project.reference)}" target="_blank" rel="noopener">졸업전시 소개 ↗</a>` : ''}${project.plan ? html`<a href="${sanitizeResourceURL(project.plan)}" target="_blank" rel="noopener">POP-ING 기획서 ↗</a>` : ''}${project.original ? html`<a href="${sanitizeResourceURL(project.original)}" target="_blank" rel="noopener">제작 당시 원본 ↗</a>` : ''}${project.improvementCode ? html`<a href="${sanitizeResourceURL(project.improvementCode)}" target="_blank" rel="noopener">개선 코드 ↗</a>` : ''}${source ? html`<a href="${source}" target="_blank" rel="noopener">${escapeHTML(project.sourceLabel || '소스 코드')} ↗</a>` : ''}
       </div>
       ${embeddedGame ? html`<details class="case-game">
         <summary>Unity 게임 플레이</summary>

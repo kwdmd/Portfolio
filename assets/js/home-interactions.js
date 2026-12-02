@@ -1,5 +1,5 @@
-import { query, queryAll } from './dom-utils.js?v=20261126-stage-fade-fix';
-import { projects } from './projects.js?v=20261126-stage-fade-fix';
+import { query, queryAll } from './dom-utils.js?v=20261203-knight-dialogue';
+import { projects } from './projects.js?v=20261203-knight-dialogue';
 
 /** Project selection and the email-copy button. */
 export function initHomeInteractions() {
@@ -63,8 +63,8 @@ export function initHomeInteractions() {
     imageLoads.set(project.id, ready);
   });
 
-  buttons.forEach((button) => {
-    button.addEventListener('click', async () => {
+  async function selectProject(button, automatic = false) {
+      query('.stage-project').setAttribute('aria-live', automatic ? 'off' : 'polite');
       if (button.getAttribute('aria-pressed') === 'true') return;
       const version = ++selectionVersion;
       const id = button.dataset.landing;
@@ -94,8 +94,38 @@ export function initHomeInteractions() {
       image.dataset.project = id;
       media.replaceChildren(image);
       await fadeMedia(1, 350);
-    });
-  });
+  }
+
+
+
+  let autoplay = !reducedMotion.matches;
+  let timer;
+  let visible = true;
+  let hovered = false;
+  function schedule() {
+    clearTimeout(timer);
+    if (!autoplay || !visible || hovered || document.hidden || stage.contains(document.activeElement) || !query('#case-view').hidden) return;
+    timer = setTimeout(async () => {
+      const current = buttons.findIndex(button => button.getAttribute('aria-pressed') === 'true');
+      await selectProject(buttons[(current + 1) % buttons.length], true);
+      schedule();
+    }, 5000);
+  }
+
+  buttons.forEach(button => button.addEventListener('click', async () => {
+    clearTimeout(timer);
+    await selectProject(button);
+    schedule();
+  }));
+  stage.addEventListener('focusin', schedule);
+  stage.addEventListener('focusout', () => requestAnimationFrame(schedule));
+  stage.addEventListener('pointerenter', () => { hovered = true; schedule(); });
+  stage.addEventListener('pointerleave', () => { hovered = false; schedule(); });
+  document.addEventListener('visibilitychange', schedule);
+  window.addEventListener('hashchange', () => requestAnimationFrame(schedule));
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }, { threshold: .15 }).observe(stage);
+  reducedMotion.addEventListener('change', (event) => { autoplay = !event.matches; schedule(); });
+  schedule();
 
   const emailButton = query('#copy-email');
   const copyStatus = query('#copy-status');

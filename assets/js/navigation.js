@@ -1,6 +1,7 @@
-import { query, queryAll } from './dom-utils.js?v=20261126-stage-fade-fix';
-import { renderProjectDetail } from './project-renderer.js?v=20261126-stage-fade-fix';
-import { portfolioHTML } from './portfolio-case.js?v=20261126-stage-fade-fix';
+import { initProjectMedia } from './project-media.js?v=20261203-knight-dialogue';
+import { query, queryAll } from './dom-utils.js?v=20261203-knight-dialogue';
+import { renderProjectDetail } from './project-renderer.js?v=20261203-knight-dialogue';
+import { portfolioHTML } from './portfolio-case.js?v=20261203-knight-dialogue';
 
 /** Hash routes also work under a GitHub Pages repository subdirectory. */
 export function initNavigation(projects) {
@@ -46,6 +47,7 @@ export function initNavigation(projects) {
       entering = caseView.hidden;
     if (changed) {
       caseView.innerHTML = html;
+      initProjectMedia(caseView);
       caseView.dataset.project = id;
     }
     homeView.hidden = true;

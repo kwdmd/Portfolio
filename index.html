@@ -9,7 +9,7 @@
       content="계원예술대학교 재학생 이재범의 디지털 콘텐츠 포트폴리오. 웹, 인터랙션, 3D 맵과 게임 제작 경험을 소개합니다."
     />
     <title>이재범 — 인터랙티브 콘텐츠 제작자</title>
-    <link rel="stylesheet" href="assets/css/style.css?v=20261126-stage-fade-fix" />
+    <link rel="stylesheet" href="assets/css/style.css?v=20261203-knight-dialogue" />
   </head>
   <body>
     <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -45,7 +45,7 @@
               <button type="button" data-landing="comma" aria-pressed="false">웹 인터랙션</button>
               <button type="button" data-landing="unity-shooter" aria-pressed="false">게임 플레이</button>
             </div>
-            <a href="#work">대표 프로젝트 보기</a>
+            <div class="stage-playback"><a href="#work">대표 프로젝트 보기</a></div>
           </div>
         </section>
         <section class="section work-section" id="work">
@@ -58,47 +58,40 @@
           <div id="additional-projects" class="additional-projects" hidden></div>
         </section>
         <section class="section skills-section" id="skills">
-          <div class="section-top">
-            <p class="eyebrow">02 / CAPABILITIES</p><span class="section-aside">프로젝트에 적용한 원리와 판단</span>
-          </div>
-          <div class="section-heading">
-            <h2>기술을 적용하고,<br /><span>선택의 이유를 설명합니다.</span></h2><p>웹·3D·게임에서 다룬 원리와 구현 경험입니다.<br />각 프로젝트에서 작업 과정과 검증 범위를 확인할 수 있습니다.</p>
-          </div>
-          <div class="skills-list" aria-label="기술과 적용 사례">
-            <div class="skills-columns" aria-hidden="true"><span>기술</span><span>적용한 지식과 판단</span><span>관련 프로젝트</span></div>
-            <article class="skills-row">
-              <h3>JavaScript</h3>
-              <div class="skills-explanation"><h4>선택한 카드를 중앙으로</h4><p>카드 중심 좌표와 목록 영역 중심의 차이로 스크롤 위치를 계산했습니다. 앱 소개는 같은 인덱스로 이미지와 설명을 연결해 함께 전환합니다.</p></div>
-              <a class="skills-project" href="#case/comma"><img src="comma/img/header.png" alt="Com,ma 앱 화면과 안내 캐릭터" width="220" height="124" loading="lazy" /><span>Com,ma</span></a>
-            </article>
-            <article class="skills-row">
-              <h3>HTML · CSS</h3>
-              <div class="skills-explanation"><h4>정렬과 탐색의 기준</h4><p>공통 그리드와 제목 줄바꿈으로 카드의 정렬을 맞췄습니다. 앵커 링크는 섹션 id에 연결하고 고정 헤더에 가리지 않도록 스크롤 여백을 고려했습니다.</p></div>
-              <a class="skills-project" href="#case/kenshi-yonezu"><img src="assets/kenshi-improved-home.png" alt="요네즈 켄시 소개 웹사이트 첫 화면" width="220" height="124" loading="lazy" /><span>요네즈 켄시</span></a>
-            </article>
-            <article class="skills-row">
-              <h3>웹 3D</h3>
-              <div class="skills-explanation"><h4>로딩과 움직임의 개선</h4><p>파일 최적화로 데이터의 양을 줄이고, 변환·복사를 줄여 표시 전 처리 부담을 낮췄습니다. 아바타는 뼈대에 맞춰 모션을 적용하고 보정했습니다.</p></div>
-              <a class="skills-project" href="#case/pop-ing"><img src="assets/pop-ing-thumbnail.png" alt="POP-ING 온라인 팝업 공간" width="220" height="124" loading="lazy" /><span>POP-ING</span></a>
-            </article>
-            <article class="skills-row">
-              <h3>Unity · C#</h3>
-              <div class="skills-explanation"><h4>시간을 기준으로 일관된 조작</h4><p>초당 속도에 Time.deltaTime을 곱해 이동량을 계산했습니다. 길게 누르기와 연타에 같은 0.25초 발사 간격을 적용해 입력 방식에 따른 차이를 줄였습니다.</p></div>
-              <a class="skills-project" href="#case/unity-shooter"><img src="assets/rocket-defense-start-screen.png" alt="ROCKET DEFENSE 시작 화면" width="220" height="124" loading="lazy" /><span>ROCKET DEFENSE</span></a>
-            </article>
-          </div>
-          <div class="skills-tools">
-            <h3>제작에 활용하는 도구</h3>
-            <dl>
-              <div><dt>Figma</dt><dd>와이어프레임으로 화면 구조를 정리하고, UI 디자인을 제작합니다.</dd></div>
-              <div><dt>GitHub</dt><dd>제작한 모든 웹사이트를 GitHub를 통해 배포하고 있습니다.</dd><dd class="tool-project-links"><a href="#work">웹 프로젝트 보기</a></dd></div>
-              <div><dt>Unity</dt><dd>ROCKET DEFENSE와 POP-ING 제작에 활용했습니다.</dd><dd class="tool-project-links"><a href="#case/unity-shooter">ROCKET DEFENSE</a><a href="#case/pop-ing">POP-ING</a></dd></div>
-              <div><dt>AI 활용</dt><dd>작업 중 마주한 문제의 해결 방향과 접근 방법에 대한 조언을 구하는 데 활용합니다.</dd></div>
-              <div><dt>Three.js</dt><dd>POP-ING의 웹 기반 3D 맵 구현에 활용했습니다.</dd><dd class="tool-project-links"><a href="#case/pop-ing">POP-ING</a></dd></div>
-              <div><dt>Blender</dt><dd>POP-ING에 사용하는 3D 아바타 작업에 활용했습니다.</dd><dd class="tool-project-links"><a href="#case/pop-ing">POP-ING</a></dd></div>
-            </dl>
-          </div>
-        </section>
+ <div class="section-top"><p class="eyebrow">02 / CAPABILITIES</p><span class="section-aside">기획·디자인·구현을 연결하는 제작 경험</span></div>
+ <div class="section-heading"><h2>기획부터 구현까지,<br /><span>제작에 활용하는 역량.</span></h2><p>목적과 사용 흐름을 정하고, 화면과 공간으로 구현합니다.<br />각 프로젝트에서 작업의 원리와 선택 이유를 확인할 수 있습니다.</p></div>
+ <div class="skills-list" aria-label="제작 역량과 적용 사례"><div class="skills-columns" aria-hidden="true"><span>제작 역량</span><span>작업 경험과 판단 · 활용 도구</span><span>관련 프로젝트</span></div>
+<article class="skills-row">
+ <h3>기획·경험 설계</h3>
+ <div class="skills-explanation"><h4>목적을 사용자의 선택과 탐색으로</h4><p>시리어스 게임에서는 군중심리의 피해자 관점을 사건과 선택 흐름으로 구성했습니다. AI의 조언을 활용해 이야기의 개연성과 주제 전달을 수정하고, 선택의 이유와 결과가 이어지는지를 판단 기준으로 삼았습니다.</p><ul class="capability-tools" aria-label="활용 도구"><li>AI</li></ul></div>
+ <a class="skills-project" href="#case/serious-game"><img src="assets/serious-game-title.png" alt="시리어스 게임 · 해명 중 대표 화면" width="220" height="124" loading="lazy" /><span>시리어스 게임 · 해명 중</span></a>
+</article>
+<article class="skills-row">
+ <h3>화면·인터랙션 디자인</h3>
+ <div class="skills-explanation"><h4>화면 구조와 조작의 기준 정하기</h4><p>Figma로 와이어프레임과 UI 디자인을 제작합니다. 요네즈 켄시 페이지에서는 공통 그리드와 제목 줄바꿈으로 정렬을 맞추고, 추천곡과 바로가기로 탐색 경로를 보완했습니다. 앵커 이동에는 고정 헤더를 고려한 스크롤 여백을 적용했습니다.</p><ul class="capability-tools" aria-label="활용 도구"><li>Figma</li><li>HTML</li><li>CSS</li></ul></div>
+ <a class="skills-project" href="#case/kenshi-yonezu"><img src="assets/kenshi-improved-home.png" alt="요네즈 켄시 대표 화면" width="220" height="124" loading="lazy" /><span>요네즈 켄시</span></a>
+</article>
+<article class="skills-row">
+ <h3>웹 인터랙션 구현</h3>
+ <div class="skills-explanation"><h4>입력과 화면의 반응 연결하기</h4><p>Com,ma에서는 선택한 카드와 목록의 중심 좌표 차이로 스크롤 위치를 계산하고, 같은 인덱스로 앱 이미지와 설명을 함께 자동 전환했습니다. Boot Me에서는 SVG 애니메이션과 게임·그림판을 통해 직접 조작하는 경험을 구성했습니다.</p><ul class="capability-tools" aria-label="활용 도구"><li>JavaScript</li><li>SVG</li><li>HTML</li><li>CSS</li></ul><a class="capability-extra" href="#case/comma">Com,ma 적용 사례 ↗</a></div>
+ <a class="skills-project" href="#case/boot-me"><img src="assets/boot-me-entry.png" alt="Boot Me 대표 화면" width="220" height="124" loading="lazy" /><span>Boot Me</span></a>
+</article>
+<article class="skills-row">
+ <h3>3D 공간·캐릭터 제작</h3>
+ <div class="skills-explanation"><h4>공간 구성부터 로딩과 움직임까지</h4><p>POP-ING의 3D 맵 전반과 UI를 제작했습니다. 파일 최적화와 불필요한 변환·복사 축소로 로딩 부담을 낮췄으며, 아바타의 뼈대에 맞춰 모션을 적용하고 움직임을 보정했습니다.</p><ul class="capability-tools" aria-label="활용 도구"><li>Three.js</li><li>Unity</li><li>Blender</li><li>JavaScript</li></ul></div>
+ <a class="skills-project" href="#case/pop-ing"><img src="assets/pop-ing-thumbnail.png" alt="POP-ING 대표 화면" width="220" height="124" loading="lazy" /><span>POP-ING</span></a>
+</article>
+<article class="skills-row">
+ <h3>게임 제작</h3>
+ <div class="skills-explanation"><h4>규칙과 시각적 피드백 함께 설계하기</h4><p>ROCKET DEFENSE는 이동·발사·전투 피드백을 연결했습니다. 초당 속도에 Time.deltaTime을 곱해 이동량을 계산하고, 길게 누르기와 연타에 동일한 0.25초 발사 간격을 적용했습니다. 방어선의 색상 변화로 위험을 전달합니다.</p><ul class="capability-tools" aria-label="활용 도구"><li>Unity</li><li>C#</li></ul></div>
+ <a class="skills-project" href="#case/unity-shooter"><img src="assets/rocket-defense-start-screen.png" alt="ROCKET DEFENSE 대표 화면" width="220" height="124" loading="lazy" /><span>ROCKET DEFENSE</span></a>
+</article>
+ </div>
+ <div class="skills-tools"><h3>문제 해결과 배포</h3><dl>
+ <div><dt>AI 활용 · 기획 검토와 구현 지원</dt><dd>시리어스 게임의 개연성과 메시지를 검토하고, Boot Me의 애니메이션·게임·그림판 구현에 활용했습니다. 프로젝트별로 적용한 작업과 확인 범위를 정리했습니다.</dd><dd class="tool-project-links"><a href="#case/serious-game/troubleshooting">스토리 수정 사례</a><a href="#case/boot-me/troubleshooting">인터랙션 구현 사례</a></dd></div>
+ <div><dt>GitHub · 웹 결과물 배포</dt><dd>제작한 웹사이트를 GitHub Pages로 배포하고, 실행 링크를 통해 결과물을 공개합니다.</dd><dd class="tool-project-links"><a href="#work">웹 프로젝트 보기 ↗</a></dd></div>
+ </dl></div>
+</section>
         <section class="section about-section" id="about">
           <div class="section-top">
             <p class="eyebrow">03 / ABOUT ME</p><span class="section-aside">배움을 작업으로 연결하기</span>
@@ -174,7 +167,7 @@
       <span>✳ JB. <small>© 2026 이재범</small></span><span>Built with curiosity. Improved with feedback.</span>
     </footer>
     <button type="button" id="back-to-top" aria-label="맨 위로">↑</button>
-    <script src="assets/js/bootstrap.js?v=20261126-stage-fade-fix" defer></script>
+    <script src="assets/js/bootstrap.js?v=20261203-knight-dialogue" defer></script>
   </body>
 </html>
 

@@ -1,4 +1,4 @@
-import { html } from './dom-utils.js?v=20261126-stage-fade-fix';
+import { html } from './dom-utils.js?v=20261203-knight-dialogue';
 
 export const portfolioHTML = html`<article class="case-page supporting-case weekly-process">
  <a class="back-link" href="#home">랜딩뷰로 돌아가기</a>
@@ -13,7 +13,7 @@ export const portfolioHTML = html`<article class="case-page supporting-case week
  <ul><li><strong>정보 위계</strong> — 진로와 슬로건을 먼저 읽고, 실제 작업과 담당 역할로 확인하도록 순서를 잡았습니다.</li>
  <li><strong>이벤트와 DOM 갱신</strong> — 버튼의 data-landing 값으로 프로젝트를 찾고 같은 선택값으로 이미지·텍스트·링크를 갱신합니다. 프로젝트 정보는 기존 목록 데이터를 재사용합니다.</li>
  <li><strong>선택 상태와 키보드</strong> — HTML button의 Tab·Enter·Space 동작을 활용하고 aria-pressed로 선택 상태를 전달합니다. 프로젝트 변경은 aria-live로 알립니다.</li>
- <li><strong>읽는 시간</strong> — 사용자가 선택한 뒤 내용을 읽을 수 있도록 수동 선택 방식으로 구성했습니다.</li>
+ <li><strong>읽는 시간</strong> — 5초 간격으로 프로젝트를 자동 전환하며, 마우스를 올리거나 키보드로 조작하는 동안 멈춥니다. 하단 버튼으로 직접 선택할 수도 있습니다.</li>
  <li><strong>이미지와 레이아웃</strong> — POP-ING은 무대 전체를 채우고 Com,ma는 초록 배경에서 앱 이미지를 표시합니다. 왼쪽과 하단의 그라데이션으로 문구를 읽을 수 있게 하고 아래 섹션의 짙은 녹색으로 연결했습니다. 작은 화면에서는 선택 버튼과 프로젝트 설명을 세로 흐름으로 정리했습니다.</li></ul></section>
  <section class="case-section"><span>03 / AI COLLABORATION</span><h2>AI 요청과 채택한 구성</h2>
  <p>이번 주 과제는 진로·슬로건과 인터랙션이 있는 랜딩뷰, 그리고 AI 활용과 보정 과정을 설명하는 제작 프로세스 페이지입니다. 제안된 방향을 확인한 뒤 이재범은 “그렇게 진행해줘”라고 요청했습니다.</p>
